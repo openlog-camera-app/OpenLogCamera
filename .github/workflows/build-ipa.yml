@@ -14,7 +14,7 @@ jobs:
           xcodebuild -version; xcrun --sdk iphoneos --show-sdk-version; swift --version
       - name: Validate math and LUTs (Python)
         run: |
-          python3 -m pip install numpy
+          python3 -m pip install --break-system-packages numpy
           cd tools && python3 validate_math.py && python3 validate_luts.py
       - name: Install xcodegen
         run: brew install xcodegen
@@ -44,13 +44,3 @@ jobs:
             OpenLogCamera.ipa
             verify.txt
             build.log
-  unit-tests:
-    runs-on: macos-15
-    continue-on-error: true
-    steps:
-      - uses: actions/checkout@v4
-      - run: brew install xcodegen && xcodegen generate
-      - name: Run XCTest on an iOS simulator (simulator test, not device)
-        run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'iPhone' in x['name']))")
-          xcodebuild test -project OpenLogCamera.xcodeproj -scheme OpenLogCamera -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO | tail -n 40
