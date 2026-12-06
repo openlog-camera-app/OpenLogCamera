@@ -1,0 +1,24 @@
+PASS roundtrip_max_abs_error_L (float64): 1.33227e-15 <= 1e-09
+PASS monotonic_min_step_over_domain (>0): 0 >= 0.0
+PASS hlg_ref_white_L_at_075 (|L-1|): 0 <= 1e-12
+PASS hlg_roundtrip_max_abs (signal): 1.11022e-16 <= 1e-09
+PASS black_L0_signal_err: 0 <= 1e-12
+PASS top_Lmax_signal_err: 0 <= 1e-12
+PASS C1_continuity_at_0 (rel slope diff): 1.32818e-08 <= 0.001
+mid gray signal 0.44018666318715055 ref white signal 0.7445739162134664
+PASS neutral_gray_max_channel_diff: 0 <= 0.0
+PASS nan_inf_forward_finite_in_[0,1]: 1 >= 1.0
+PASS nan_inf_inverse_finite: 1 >= 1.0
+PASS nan_maps_to_black_signal_err: 0 <= 1e-12
+unique OpenLog codes from 876 HLG codes: 791
+PASS hlg_codes_lost_fraction (info loss vs clean 10-bit HLG ramp): 0.097032 <= 0.12
+PASS quantization_err_over_halfcode_bound (max ratio): 1.00034 <= 1.001
+max err stops (L>=0.002): 0.04110890262185862
+PASS quantization_max_err_stops_log_region (<= 2x half code: (L+B)/L<=2 for L>=B): 0.00862807 <= 0.008823954435724826
+max code step (stops) HLG: 0.08364035138925274 OpenLog: 0.09616693764898798
+PASS ycbcr_roundtrip_max_err: 4.44089e-16 <= 1e-12
+PASS video_range_black_white_err: 0 <= 1e-12
+PASS chroma_10bit_quant_max_err: 0.000558035 <= 0.0005580357152857143
+PASS saturated_patches_in_range: 1 >= 1.0
+PASS wedge_patch_max_err_stops (patches with L>=B): 0.00432816 <= 0.008823954435724826
+ALL PASS

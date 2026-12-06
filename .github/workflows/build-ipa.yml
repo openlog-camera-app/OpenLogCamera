@@ -1,0 +1,56 @@
+name: Build unsigned IPA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain info
+        run: |
+          xcodebuild -version; xcrun --sdk iphoneos --show-sdk-version; swift --version
+      - name: Validate math and LUTs (Python)
+        run: |
+          python3 -m pip install numpy
+          cd tools && python3 validate_math.py && python3 validate_luts.py
+      - name: Install xcodegen
+        run: brew install xcodegen
+      - name: Metal toolchain (needed on newer Xcode)
+        run: xcodebuild -downloadComponent MetalToolchain || echo "component download not required or unavailable"
+      - name: Generate project
+        run: xcodegen generate
+      - name: Build Release for iphoneos arm64 (code signing disabled)
+        run: |
+          set -o pipefail
+          xcodebuild -project OpenLogCamera.xcodeproj -scheme OpenLogCamera -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build | tee build.log | tail -n 40
+      - name: Package IPA
+        run: |
+          APP=build/Build/Products/Release-iphoneos/OpenLogCamera.app
+          test -d "$APP"
+          rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
+          zip -qry OpenLogCamera.ipa Payload
+      - name: Verify IPA
+        run: scripts/verify_ipa.sh OpenLogCamera.ipa | tee verify.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenLogCamera-ipa
+          path: |
+            OpenLogCamera.ipa
+            verify.txt
+            build.log
+  unit-tests:
+    runs-on: macos-15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - name: Run XCTest on an iOS simulator (simulator test, not device)
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print(next(x['udid'] for k,v in d.items() if 'iOS' in k for x in v if 'iPhone' in x['name']))")
+          xcodebuild test -project OpenLogCamera.xcodeproj -scheme OpenLogCamera -destination "id=$UDID" CODE_SIGNING_ALLOWED=NO | tail -n 40

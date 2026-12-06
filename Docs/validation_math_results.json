@@ -1,0 +1,135 @@
+{
+ "roundtrip_max_abs_error_L (float64)": {
+  "measured": 1.3322676295501878e-15,
+  "threshold": 1e-09,
+  "cmp": "<=",
+  "pass": true
+ },
+ "monotonic_min_step_over_domain (>0)": {
+  "measured": 0.0,
+  "threshold": 0.0,
+  "cmp": ">=",
+  "pass": true
+ },
+ "hlg_ref_white_L_at_075 (|L-1|)": {
+  "measured": 0.0,
+  "threshold": 1e-12,
+  "cmp": "<=",
+  "pass": true
+ },
+ "hlg_roundtrip_max_abs (signal)": {
+  "measured": 1.1102230246251565e-16,
+  "threshold": 1e-09,
+  "cmp": "<=",
+  "pass": true
+ },
+ "black_L0_signal_err": {
+  "measured": 0.0,
+  "threshold": 1e-12,
+  "cmp": "<=",
+  "pass": true
+ },
+ "top_Lmax_signal_err": {
+  "measured": 0.0,
+  "threshold": 1e-12,
+  "cmp": "<=",
+  "pass": true
+ },
+ "C1_continuity_at_0 (rel slope diff)": {
+  "measured": 1.328182229293911e-08,
+  "threshold": 0.001,
+  "cmp": "<=",
+  "pass": true
+ },
+ "mid_gray_signal": 0.44018666318715055,
+ "ref_white_signal": 0.7445739162134664,
+ "stops_covered_above_black_offset": 7.567620783197852,
+ "neutral_gray_max_channel_diff": {
+  "measured": 0.0,
+  "threshold": 0.0,
+  "cmp": "<=",
+  "pass": true
+ },
+ "nan_inf_forward_finite_in_[0,1]": {
+  "measured": 1.0,
+  "threshold": 1.0,
+  "cmp": ">=",
+  "pass": true
+ },
+ "nan_inf_inverse_finite": {
+  "measured": 1.0,
+  "threshold": 1.0,
+  "cmp": ">=",
+  "pass": true
+ },
+ "nan_maps_to_black_signal_err": {
+  "measured": 0.0,
+  "threshold": 1e-12,
+  "cmp": "<=",
+  "pass": true
+ },
+ "unique_openlog_codes_for_876_hlg_codes": 791,
+ "hlg_codes_lost_fraction (info loss vs clean 10-bit HLG ramp)": {
+  "measured": 0.09703196347031962,
+  "threshold": 0.12,
+  "cmp": "<=",
+  "pass": true
+ },
+ "quantization_err_over_halfcode_bound (max ratio)": {
+  "measured": 1.000338601694939,
+  "threshold": 1.001,
+  "cmp": "<=",
+  "pass": true
+ },
+ "quantization_max_err_stops_L>=0.002 (info)": 0.04110890262185862,
+ "quantization_max_err_stops_log_region (<= 2x half code: (L+B)/L<=2 for L>=B)": {
+  "measured": 0.00862807193594521,
+  "threshold": 0.008823954435724826,
+  "cmp": "<=",
+  "pass": true
+ },
+ "hlg_step_stops_max_above_0.002": 0.08364035138925274,
+ "openlog_step_stops_max_above_0.002": 0.09616693764898798,
+ "ycbcr_roundtrip_max_err": {
+  "measured": 4.440892098500626e-16,
+  "threshold": 1e-12,
+  "cmp": "<=",
+  "pass": true
+ },
+ "video_range_black_white_err": {
+  "measured": 0.0,
+  "threshold": 1e-12,
+  "cmp": "<=",
+  "pass": true
+ },
+ "chroma_10bit_quant_max_err": {
+  "measured": 0.0005580346731023089,
+  "threshold": 0.0005580357152857143,
+  "cmp": "<=",
+  "pass": true
+ },
+ "saturated_patches_in_range": {
+  "measured": 1.0,
+  "threshold": 1.0,
+  "cmp": ">=",
+  "pass": true
+ },
+ "wedge_err_stops_all_patches (info, -7 stop patch sits in the linear toe)": [
+  0.015902444262144093,
+  0.02115132494250074,
+  0.012941088140343122,
+  0.004896381413282193,
+  0.0020502704995745253,
+  0.004328157958161935,
+  0.0025758779964986152,
+  0.003882870409408006,
+  0.003256470942112845,
+  0.002476467687424532
+ ],
+ "wedge_patch_max_err_stops (patches with L>=B)": {
+  "measured": 0.004328157958161935,
+  "threshold": 0.008823954435724826,
+  "cmp": "<=",
+  "pass": true
+ }
+}

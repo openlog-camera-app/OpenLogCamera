@@ -1,0 +1,24 @@
+OpenLogV1_to_Rec709_Technical              N=65 random           max=  145.385 mean=  0.4137 10-bit codes
+OpenLogV1_to_Rec709_Technical              N=65 reachable_HLGsrc max=  139.528 mean=  0.5222 10-bit codes
+OpenLogV1_to_Rec709_Technical              N=65 neutral_ramp     max=    4.062 mean=  0.1690 10-bit codes
+OpenLogV1_to_Rec709_Technical              neutral spread on diagonal: 8.9e-05
+OpenLogV1_to_HLG_BT2020_Technical          N=65 random           max=   14.430 mean=  0.1677 10-bit codes
+OpenLogV1_to_HLG_BT2020_Technical          N=65 reachable_HLGsrc max=    3.631 mean=  0.0407 10-bit codes
+OpenLogV1_to_HLG_BT2020_Technical          N=65 neutral_ramp     max=   14.433 mean=  0.1698 10-bit codes
+OpenLogV1_to_HLG_BT2020_Technical          neutral spread on diagonal: 0
+OpenLogV1_to_Linear_Rec2020_Technical      N=65 random           max=    0.003 mean=  0.0004 linear L
+OpenLogV1_to_Linear_Rec2020_Technical      N=65 reachable_HLGsrc max=    0.003 mean=  0.0005 linear L
+OpenLogV1_to_Linear_Rec2020_Technical      N=65 neutral_ramp     max=    0.003 mean=  0.0004 linear L
+OpenLogV1_to_Linear_Rec2020_Technical      neutral spread on diagonal: 0
+GothamTealNoir_Creative                    N=65 random           max=  106.565 mean=  0.3271 10-bit codes
+GothamTealNoir_Creative                    N=65 reachable_HLGsrc max=  107.169 mean=  0.4155 10-bit codes
+GothamTealNoir_Creative                    N=65 neutral_ramp     max=    3.504 mean=  0.1526 10-bit codes
+GothamTealNoir_Creative                    neutral spread on diagonal: 0.0433
+Rec709 LUT: mid gray -> 0.4089162037804732 (expect 0.4090077288641504 ) white -> 0.9603302341257323
+HLG round trip via OpenLog 10-bit + LUT: max err (10-bit codes) 12.697344000000001 p99 5.2495641600000065
+GATE PASS OpenLogV1_to_Rec709_Technical/reachable_HLGsrc mean_err 0.5222 <= 1.0
+GATE PASS OpenLogV1_to_Rec709_Technical/neutral_ramp max_err 4.0617 <= 5.0
+GATE PASS GothamTealNoir_Creative/reachable_HLGsrc mean_err 0.4155 <= 1.0
+GATE PASS OpenLogV1_to_HLG_BT2020_Technical/reachable_HLGsrc mean_err 0.0407 <= 1.0
+GATE PASS OpenLogV1_to_Linear_Rec2020_Technical/neutral_ramp max_err 0.0034 <= 0.01
+LUT VALIDATION PASSED

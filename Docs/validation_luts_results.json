@@ -1,0 +1,80 @@
+{
+ "OpenLogV1_to_Rec709_Technical/random": {
+  "size": 65,
+  "max_err": 145.38451466939404,
+  "mean_err": 0.41372614579116,
+  "unit": "10-bit codes"
+ },
+ "OpenLogV1_to_Rec709_Technical/reachable_HLGsrc": {
+  "size": 65,
+  "max_err": 139.5283131300205,
+  "mean_err": 0.5221873593389861,
+  "unit": "10-bit codes"
+ },
+ "OpenLogV1_to_Rec709_Technical/neutral_ramp": {
+  "size": 65,
+  "max_err": 4.061722293086205,
+  "mean_err": 0.16903772245815124,
+  "unit": "10-bit codes"
+ },
+ "OpenLogV1_to_Rec709_Technical/neutral_channel_spread_on_axis": 8.900000000000574e-05,
+ "OpenLogV1_to_HLG_BT2020_Technical/random": {
+  "size": 65,
+  "max_err": 14.430157762389557,
+  "mean_err": 0.16769713704722547,
+  "unit": "10-bit codes"
+ },
+ "OpenLogV1_to_HLG_BT2020_Technical/reachable_HLGsrc": {
+  "size": 65,
+  "max_err": 3.631199548290878,
+  "mean_err": 0.04074230314998026,
+  "unit": "10-bit codes"
+ },
+ "OpenLogV1_to_HLG_BT2020_Technical/neutral_ramp": {
+  "size": 65,
+  "max_err": 14.432647680000002,
+  "mean_err": 0.1697601609195944,
+  "unit": "10-bit codes"
+ },
+ "OpenLogV1_to_HLG_BT2020_Technical/neutral_channel_spread_on_axis": 0.0,
+ "OpenLogV1_to_Linear_Rec2020_Technical/random": {
+  "size": 65,
+  "max_err": 0.0033574544838228526,
+  "mean_err": 0.00043252287552292273,
+  "unit": "linear L"
+ },
+ "OpenLogV1_to_Linear_Rec2020_Technical/reachable_HLGsrc": {
+  "size": 65,
+  "max_err": 0.003087673173286287,
+  "mean_err": 0.000471721885837282,
+  "unit": "linear L"
+ },
+ "OpenLogV1_to_Linear_Rec2020_Technical/neutral_ramp": {
+  "size": 65,
+  "max_err": 0.0033574509211518055,
+  "mean_err": 0.00043351664681703407,
+  "unit": "linear L"
+ },
+ "OpenLogV1_to_Linear_Rec2020_Technical/neutral_channel_spread_on_axis": 0.0,
+ "GothamTealNoir_Creative/random": {
+  "size": 65,
+  "max_err": 106.564950579517,
+  "mean_err": 0.32714909395365027,
+  "unit": "10-bit codes"
+ },
+ "GothamTealNoir_Creative/reachable_HLGsrc": {
+  "size": 65,
+  "max_err": 107.16885503991448,
+  "mean_err": 0.415480131081456,
+  "unit": "10-bit codes"
+ },
+ "GothamTealNoir_Creative/neutral_ramp": {
+  "size": 65,
+  "max_err": 3.50374200417911,
+  "mean_err": 0.152600672586665,
+  "unit": "10-bit codes"
+ },
+ "GothamTealNoir_Creative/neutral_channel_spread_on_axis": 0.043266,
+ "HLG_LUT_roundtrip_gray_ramp_max_err_codes_(10bit video)": 12.697344000000001,
+ "HLG_LUT_roundtrip_p99": 5.2495641600000065
+}

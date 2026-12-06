@@ -1,0 +1,19 @@
+workflows:
+  unsigned-ipa:
+    name: Unsigned IPA
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    scripts:
+      - name: Generate project
+        script: brew install xcodegen && xcodegen generate
+      - name: Build
+        script: |
+          xcodebuild -project OpenLogCamera.xcodeproj -scheme OpenLogCamera -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath build ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Package and verify
+        script: |
+          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/OpenLogCamera.app Payload/
+          zip -qry OpenLogCamera.ipa Payload && scripts/verify_ipa.sh OpenLogCamera.ipa
+    artifacts:
+      - OpenLogCamera.ipa
