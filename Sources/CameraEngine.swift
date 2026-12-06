@@ -29,22 +29,42 @@ final class CameraEngine: NSObject, ObservableObject {
     @Published var isRecording = false
     @Published var recordSeconds: Double = 0
     @Published var errorMessage: String?
-    @Published var iso: Float = 0, shutterText = "-", wbText = "-", lensPos: Float = 0
+    @Published var iso: Float = 0
+    @Published var shutterText = "-"
+    @Published var wbText = "-"
+    @Published var lensPos: Float = 0
     @Published var dropped = 0
     @Published var thermal = "Nominal"
-    @Published var audioPeakDB: Float = -160, audioAvgDB: Float = -160
-    @Published var freeGB = 0.0, remainingMinutes = 0.0
-    @Published var hist: [UInt32] = [], wave: [UInt32] = []
+    @Published var audioPeakDB: Float = -160
+    @Published var audioAvgDB: Float = -160
+    @Published var freeGB = 0.0
+    @Published var remainingMinutes = 0.0
+    @Published var hist: [UInt32] = []
+    @Published var wave: [UInt32] = []
     @Published var monitor: MonitorMode = .flat { didSet { updateLayerColorSpace() } }
     @Published var selectedLUT: LUTEntry? { didSet { loadSelectedLUT() } }
-    @Published var zebra = false, peaking = false, falseColor = false, showHist = true, showWave = false, grid = false
+    @Published var zebra = false
+    @Published var peaking = false
+    @Published var falseColor = false
+    @Published var showHist = true
+    @Published var showWave = false
+    @Published var grid = false
     @Published var zebraLevel: Float = 0.90
     @Published var monitoringSuspended = false             // set automatically when overloaded
     @Published var lastFile: URL?
     // manual controls
-    @Published var manualExposure = false, shutterAngle: Double = 180, manualISO: Float = 100, expBias: Float = 0, aeLock = false
-    @Published var manualFocus = false, focusLock = false, manualLens: Float = 0.5
-    @Published var manualWB = false, wbTemp: Float = 5600, wbTint: Float = 0, wbLock = false
+    @Published var manualExposure = false
+    @Published var shutterAngle: Double = 180
+    @Published var manualISO: Float = 100
+    @Published var expBias: Float = 0
+    @Published var aeLock = false
+    @Published var manualFocus = false
+    @Published var focusLock = false
+    @Published var manualLens: Float = 0.5
+    @Published var manualWB = false
+    @Published var wbTemp: Float = 5600
+    @Published var wbTint: Float = 0
+    @Published var wbLock = false
     @Published var stabilization = "off"
     @Published var micInputs: [String] = []
     @Published var rawFormatDump = ""

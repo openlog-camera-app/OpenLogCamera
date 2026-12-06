@@ -38,7 +38,9 @@ final class MetalPipeline {
         else { return nil }
         recordPSO = rp; previewPSO = pp; analysisPSO = ap; histBuf = hb; waveBuf = wb
         // identity 2x2x2 LUT as a safe default
-        let lut = CubeLUT(title: "identity", size: 2, rgba16f: (0..<8).flatMap { i in [Float16(i & 1), Float16((i >> 1) & 1), Float16((i >> 2) & 1), 1] })
+        var idv: [Float16] = []
+        for i in 0..<8 { idv.append(Float16(i & 1)); idv.append(Float16((i >> 1) & 1)); idv.append(Float16((i >> 2) & 1)); idv.append(Float16(1)) }
+        let lut = CubeLUT(title: "identity", size: 2, rgba16f: idv)
         identityLUT = LUTParser.makeTexture(lut, device: d)!
         lutTexture = identityLUT
     }
